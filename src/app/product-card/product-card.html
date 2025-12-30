@@ -1,0 +1,11 @@
+<div class="product-grid" [class.selected]="isSelected" (click)="onCardClick()">
+  
+  <div class="product-card">
+    <img alt="img" [src]="product?.imageUrl" [alt]="product.name" class="product-card img">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <h4>${{ product.price.toFixed(2) }}</h4>
+  </div>
+
+</div>
+

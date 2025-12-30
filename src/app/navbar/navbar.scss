@@ -1,0 +1,152 @@
+.navbar {
+  width: 90%;
+  margin: 20px auto;
+  padding: 2px 25px;
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 35px rgba(255, 105, 180, 0.25);
+
+  color: #4a0035;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo span {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links li {
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.nav-links li:hover {
+  color: #ff2e88;
+  transform: translateY(-2px);
+}
+
+.cart {
+  font-size: 20px;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  background: #ff2e88;
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.imge {
+  width: 85px;
+  height: 85px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links-container {
+  margin-left: 35px;
+}
+
+.importdiv {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* ----------  Tablet  ---------- */
+@media (max-width: 992px) {
+
+  .navbar {
+    width: 95%;
+    padding: 10px 18px;
+  }
+
+  .logo span {
+    font-size: 18px;
+  }
+
+  .imge {
+    width: 65px;
+    height: 65px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .importdiv {
+    gap: 15px;
+  }
+}
+
+
+
+/* ----------  Mobile  ---------- */
+@media (max-width: 600px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 15px;
+  }
+
+  .logo {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+  }
+
+  .logo span {
+    font-size: 20px;
+  }
+
+  .nav-links-container {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .nav-links {
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    gap: 10px;
+  }
+
+  .nav-links li {
+    font-size: 14px;
+  }
+
+  .importdiv {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cart {
+    font-size: 18px;
+  }
+}

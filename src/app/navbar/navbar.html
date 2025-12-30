@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="logo">
+    <img class="imge" src="/Asset/pngtree-shopping-kids-png-image_4349146-removebg-preview.png" alt="log0">
+    <span>Kid'zSTORE</span>
+  
+<div class="nav-links-container">
+  <ul class="nav-links">
+    <li>Home</li>
+    <li>Products</li>
+    <li>Deals</li>
+    <li>Contact</li>
+  </ul>
+</div>
+  </div>
+
+<div class="importdiv">
+    <diV>
+    <app-search-input (searchQueryChange)="onSearchChange($event)"></app-search-input>
+    </diV>
+  <div class="cart">
+    🛒
+    <span class="badge" *ngIf="cartCount > 0">{{cartCount}}</span>
+  </div>
+</div>
+</nav>
