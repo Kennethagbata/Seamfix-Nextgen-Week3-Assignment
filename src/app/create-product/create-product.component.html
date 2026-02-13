@@ -1,0 +1,112 @@
+<div class="create-product-container">
+  <div class="form-card">
+    <h2>Create New Product</h2>
+
+    <!-- Success Message -->
+    <div *ngIf="success" class="success-message">
+      Product created successfully! Redirecting...
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Product Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          formControlName="name" 
+          class="form-control"
+          [class.is-invalid]="submitted && f['name'].errors">
+        <div *ngIf="submitted && f['name'].errors" class="error-text">
+          <div *ngIf="f['name'].errors['required']">Product name is required</div>
+          <div *ngIf="f['name'].errors['minlength']">Product name must be at least 3 characters</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea 
+          id="description" 
+          formControlName="description" 
+          class="form-control"
+          rows="4"
+          [class.is-invalid]="submitted && f['description'].errors">
+        </textarea>
+        <div *ngIf="submitted && f['description'].errors" class="error-text">
+          <div *ngIf="f['description'].errors['required']">Description is required</div>
+          <div *ngIf="f['description'].errors['minlength']">Description must be at least 10 characters</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price *</label>
+        <input 
+          type="number" 
+          id="price" 
+          formControlName="price" 
+          class="form-control"
+          step="0.01"
+          [class.is-invalid]="submitted && f['price'].errors">
+        <div *ngIf="submitted && f['price'].errors" class="error-text">
+          <div *ngIf="f['price'].errors['required']">Price is required</div>
+          <div *ngIf="f['price'].errors['min']">Price must be greater than 0</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">Image URL *</label>
+        <input 
+          type="text" 
+          id="imageUrl" 
+          formControlName="imageUrl" 
+          class="form-control"
+          [class.is-invalid]="submitted && f['imageUrl'].errors">
+        <div *ngIf="submitted && f['imageUrl'].errors" class="error-text">
+          <div *ngIf="f['imageUrl'].errors['required']">Image URL is required</div>
+          <div *ngIf="f['imageUrl'].errors['pattern']">Must be a valid URL (http:// or https://)</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="rating">Rating (0-5) *</label>
+        <input 
+          type="number" 
+          id="rating" 
+          formControlName="rating" 
+          class="form-control"
+          step="0.1"
+          min="0"
+          max="5"
+          [class.is-invalid]="submitted && f['rating'].errors">
+        <div *ngIf="submitted && f['rating'].errors" class="error-text">
+          <div *ngIf="f['rating'].errors['required']">Rating is required</div>
+          <div *ngIf="f['rating'].errors['min']">Rating must be at least 0</div>
+          <div *ngIf="f['rating'].errors['max']">Rating cannot exceed 5</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            formControlName="inStock">
+          <span>In Stock</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" (click)="cancel()" class="btn-cancel" [disabled]="loading">
+          Cancel
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Create Product</span>
+          <span *ngIf="loading">Creating...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

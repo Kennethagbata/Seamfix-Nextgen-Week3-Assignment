@@ -1,17 +1,8 @@
-<div class="search-bar-container">
+<div class="search">
   <input 
     type="text" 
-    class="search-input"
-    [(ngModel)]="searchTerm"
-    (input)="onSearchInput()"
-    placeholder="Search products..."
-  />
-  <button 
-    *ngIf="searchTerm" 
-    class="clear-btn"
-    (click)="clearSearch()"
-  >
-    ✕
-  </button>
-
+    class="search-input" 
+    placeholder="🔍 Search products..." 
+    [(ngModel)]="searchQuery" 
+    (ngModelChange)="onSearchChange()" />
 </div>

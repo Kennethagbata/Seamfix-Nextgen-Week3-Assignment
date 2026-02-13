@@ -1,25 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { SearchService } from '../services/search.service.ts.service';
 
 @Component({
   selector: 'app-search-bar',
-  imports: [FormsModule, CommonModule],
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './search-bar.component.html',
-  styleUrl: './search-bar.component.scss'
+  styleUrls: ['./search-bar.component.scss']
 })
-export class SearchBarComponent {
-  searchTerm: string = '';
+export class SearchBar {
+  @Output() searchChange = new EventEmitter<string>();
 
-  constructor(private searchService: SearchService) {}
+  searchQuery: string = '';
 
-  onSearchInput(): void {
-    this.searchService.setSearchTerm(this.searchTerm);
-  }
-
-  clearSearch(): void {
-    this.searchTerm = '';
-    this.searchService.clearSearch();
+  onSearchChange(): void {
+    this.searchChange.emit(this.searchQuery);
   }
 }
